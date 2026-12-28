@@ -1,11 +1,17 @@
 #!groovy
 
-String[] distributions = ['debian:trixie']
+String[] distributions = ['debian:trixie', 'debian:forky']
 
 String vendor = 'vitexsoftware'
 
 properties([
-    copyArtifactPermission('Foregin/*')
+    copyArtifactPermission('Foregin/*'),
+    buildBlocker(
+        useBuildBlocker: true,
+        blockLevel: 'GLOBAL',
+        scanQueueFor: 'ALL',
+        blockingJobs: 'RebulidDEBRepoByAnsible'
+    )
 ])
 node() {
     ansiColor('xterm') {

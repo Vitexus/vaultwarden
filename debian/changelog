@@ -1,3 +1,19 @@
+vaultwarden (1.38.0-1) unstable; urgency=high
+
+  * New upstream version 1.38.0
+  * Security fixes: admin panel role changes (GHSA-mjm7-vhfm-hjp7), account
+    recovery enrollment (GHSA-9f85-5g8x-mrr8)
+  * Require vaultwarden-web-vault >= 2026.11.5
+  * Upgrade notes: back up the database first, the migrations are one-way.
+    ENFORCE_SINGLE_ORG_WITH_RESET_PW_POLICY now defaults to true. New
+    accounts use V2 encryption, which clients older than 2026.10.1 cannot
+    open.
+  * postinst: do not call adduser through sudo, which is not a dependency
+  * Restore .env.template, removed by mistake from the packaging branch
+  * Jenkinsfiles: add buildBlocker and Debian forky
+
+ -- Vítězslav Dvořák <info@vitexsoftware.cz>  Mon, 28 Dec 2026 23:29:31 +0100
+
 vaultwarden (1.37.4-1) unstable; urgency=high
 
   * New upstream version 1.37.4
